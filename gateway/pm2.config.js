@@ -4,7 +4,8 @@ module.exports = {
       name: 'aichatbot-backend',
       cwd: '/Users/xuzhi/prod/aichatbot/backend',
       script: '.venv/bin/uvicorn',
-      args: 'main:asgi_app --host 0.0.0.0 --port 8030',
+      // Loopback only: the gateway's nginx reaches it at 127.0.0.1; nothing else may.
+      args: 'main:asgi_app --host 127.0.0.1 --port 8030',
       interpreter: 'none',
       autorestart: true,
       watch: false,
@@ -25,7 +26,8 @@ module.exports = {
       name: 'aichatbot-frontend',
       cwd: '/Users/xuzhi/prod/aichatbot/frontend',
       script: 'npx',
-      args: 'serve -s dist -l 3030',
+      // Loopback only, as above (a bare port listens on every interface).
+      args: 'serve -s dist -l tcp://127.0.0.1:3030',
       interpreter: 'none',
       autorestart: true,
       watch: false,
